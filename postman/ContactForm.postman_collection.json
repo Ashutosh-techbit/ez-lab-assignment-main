@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "VFilms Contact Form API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection for testing the contact form POST endpoint."
+  },
+  "item": [
+    {
+      "name": "Submit Contact (Valid)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "https://vernanbackend.ezlab.in/api/contact-us/",
+          "protocol": "https",
+          "host": ["vernanbackend","ezlab","in"],
+          "path": ["api","contact-us",""]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test user\",\n  \"email\": \"test@gmail.com\",\n  \"phone\": \"908765879\",\n  \"message\": \"This is a message from Postman\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response has required fields', function () {",
+              "  const json = pm.response.json();",
+              "  ['id','name','email','phone','message','created_at','updated_at'].forEach(f => pm.expect(json).to.have.property(f));",
+              "});",
+              "pm.test('Email matches input', function () {",
+              "  const json = pm.response.json();",
+              "  pm.expect(json.email).to.eql('testuser@gmail.com');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Submit Contact (Invalid Email)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "https://vernanbackend.ezlab.in/api/contact-us/",
+          "protocol": "https",
+          "host": ["vernanbackend","ezlab","in"],
+          "path": ["api","contact-us",""]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Bad Email User\",\n  \"email\": \"not-an-email\",\n  \"phone\": \"908766548\",\n  \"message\": \"This should fail\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status is not 200 (validation)', function () {",
+              "  pm.expect(pm.response.code).not.eql(200);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    }
+  ]
+}

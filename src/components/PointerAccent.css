@@ -1,0 +1,38 @@
+/* Accent pointer that follows the mouse without hiding the system cursor */
+@media (min-width: 768px) {
+  .pointer-accent-outer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    border: 2px solid rgba(255, 107, 53, 0.9); /* coral */
+    transform: translate3d(-50%, -50%, 0);
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.08s ease;
+    mix-blend-mode: multiply;
+  }
+
+  .pointer-accent-inner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: rgba(255, 107, 53, 1);
+    transform: translate3d(-50%, -50%, 0);
+    pointer-events: none;
+    z-index: 9999;
+  }
+}
+
+/* Hide on small screens */
+@media (max-width: 767px) {
+  .pointer-accent-outer,
+  .pointer-accent-inner {
+    display: none;
+  }
+}
